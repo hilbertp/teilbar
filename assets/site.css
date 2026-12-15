@@ -447,7 +447,9 @@ mark.todo {
 .settle b { display: block; font-size: .875rem; line-height: 1.43; font-weight: 600; }
 .settle p { margin-top: 4px; color: var(--ink-2); font-size: .875rem; line-height: 1.43; }
 
-.settle .tbtn { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0 -8px -12px; padding: 0 12px; }
+/* Wege, trotz Fake Door sofort direkt zu bezahlen */
+.ways { display: flex; flex-direction: column; align-items: flex-start; margin: 8px 0 -8px -12px; }
+.ways .tbtn { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 0 12px; text-align: left; line-height: 1.3; }
 .settle .tbtn .ic { width: 18px; height: 18px; }
 
 /* Aufstellung: Positionen und Summe */
@@ -490,11 +492,21 @@ mark.todo {
 .cp.done .k, .cp.done .ic { color: var(--primary); }
 .cp.done .ic { animation: pop .4s cubic-bezier(.34, 1.56, .64, 1) both; }
 
-/* Selbst melden: bar gegeben oder überwiesen */
+/* PayPal: Empfänger und Betrag, dann der Knopf zu PayPal */
+.rows .it { min-height: 52px; }
+.rows .it > span:first-child { flex: none; color: var(--ink-2); font-size: .875rem; }
+.rows .a { flex: 0 1 auto; min-width: 0; text-align: right; font-weight: 500; overflow-wrap: anywhere; }
+a.btn, a.obtn { text-decoration: none; }
+.btn .ic, .obtn .ic { width: 20px; height: 20px; }
+.rows + .btn, .rows + .obtn { margin-top: 16px; }
+.obtn.wide { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; margin-top: 12px; font-size: .9375rem; }
+.obtn:disabled { opacity: .5; cursor: default; }
+
+/* Selbst melden: bar, überwiesen oder PayPal */
 .sh.mt { margin-top: 24px; }
 .sub { padding: 8px 4px 0; color: var(--ink-2); font-size: .8125rem; line-height: 1.45; }
 .m:disabled { opacity: .55; cursor: default; }
-.settle + .btn { margin-top: 16px; }
+.settle + .btn, .settle + .obtn { margin-top: 16px; }
 .door .of { margin-top: 2px; color: var(--ink-2); font-size: .875rem; }
 
 /* GiroCode: schwarz auf weiß, auch im dunklen Modus, damit Kameras ihn lesen */

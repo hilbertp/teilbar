@@ -43,25 +43,28 @@
 <p>Email: <a href="mailto:hilbert@true-north.berlin">hilbert@true-north.berlin</a></p>
 
 <h2>The app</h2>
-<p>The app needs no account, shows no ads and contains no analytics or advertising code. It goes online for one purpose only: to check whether someone reported through their link that they paid in cash or sent a bank transfer (see “Reports through the link”).</p>
+<p>The app needs no account, shows no ads and contains no analytics or advertising code. It goes online for one purpose only: to check whether someone reported through their link that they have paid (see “Reports through the link”).</p>
 <ul>
 <li><b>Your entries</b> (titles, amounts, items, currency, people’s names and whether they have paid) are stored only on your device. You delete them by deleting them in the app, clearing the app’s data in Android settings or uninstalling the app.</li>
 <li><b>Android backup:</b> if you use Android’s backup, Android may back up this data, encrypted, to your Google account so it is restored on a new device. You control this in Android settings; we have no access to it.</li>
 <li><b>Contacts:</b> when you pick a person from your contacts, Android’s contact picker opens. The app receives only that one contact’s name and has no access to your address book.</li>
 <li><b>Sharing links:</b> when you share a link, Android’s share menu opens and you choose which app sends it. That app’s privacy terms apply to the transmission.</li>
 <li><b>Checking for reports:</b> while the app is open, it asks Cloud Firestore (Google Firebase) about once a minute whether there is a report for your open links. It sends only the random identifiers from those links, no names, amounts or purposes; Google technically receives your IP address. If it finds a report, it updates the status for you. When you delete an expense, the app also deletes the reports for its links. The legal basis is our legitimate interest in offering you this feature (Art. 6(1)(f) GDPR).</li>
-<li><b>Bank details:</b> if you add an account holder and IBAN, the app stores them only on your device and includes them in the payment links you send from then on. Anyone who opens such a link and chooses “Bank transfer” sees them. You remove them in the app under “Bank details”; links you have already sent still contain them.</li>
+<li><b>Bank details and PayPal:</b> if you add an account holder and IBAN or your PayPal.Me link, the app stores them only on your device and includes them in the payment links you send from then on. Anyone who opens such a link and chooses “Bank transfer” or “PayPal” sees them. You remove them in the app under “Getting paid”; links you have already sent still contain them. Tapping “Check link” there opens your profile page at PayPal.</li>
 </ul>
 
 <h2>What a Teilbar link contains</h2>
-<p>The part of a link after the “#” contains a first name, amount, total, purpose, the items of the breakdown, number of people, currency, language and a random identifier, plus a second random identifier for reports and the account holder and IBAN if the person collecting the money has added bank details in the app. Browsers do not send this part to the server; the payment page reads it only in the browser of the person who opens the link.</p>
+<p>The part of a link after the “#” contains a first name, amount, total, purpose, the items of the breakdown, number of people, currency, language and a random identifier, plus a second random identifier for reports and the account holder, IBAN and PayPal.Me name if the person collecting the money has added them in the app. Browsers do not send this part to the server; the payment page reads it only in the browser of the person who opens the link.</p>
 
 <h2>The website</h2>
 <p>The website and the payment page are hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you visit, GitHub processes technically necessary data such as your IP address, date and time, the requested address and details about your browser and operating system to deliver the pages and protect against abuse. The legal basis is our legitimate interest in a secure, working website (Art. 6(1)(f) GDPR). GitHub is certified under the EU-US Data Privacy Framework. See <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
 <p>The website sets no cookies, uses no analytics tools and loads no fonts or scripts from other servers.</p>
 
 <h2>The payment page</h2>
-<p>Online payment through the link does not exist yet. The payment page shows the payment methods we might offer and measures which of them people want. Anyone who taps a method learns that it is not available yet and can sign up to be notified.</p>
+<p>Teilbar does not process payments itself. Bank transfer and PayPal lead straight to the person collecting the money if they have added their details. We might offer the other payment methods later; the page measures which of them people want. Anyone who taps one of those learns that it is not available yet and can sign up to be notified.</p>
+
+<h3>Paying with PayPal</h3>
+<p>If you tap “Open PayPal”, you leave our page and open PayPal, a service of PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxembourg. The link passes on the PayPal.Me name of the person collecting the money and, for whole amounts, the amount and currency. PayPal also technically receives your IP address. PayPal alone is responsible for the payment and your data there; <a href="https://www.paypal.com/de/legalhub/paypal/privacy-full?locale.x=en_DE">PayPal’s privacy statement</a> applies. We do not learn whether or what you pay there. The legal basis for the link is our legitimate interest in letting you pay each other directly (Art. 6(1)(f) GDPR).</p>
 
 <h3>Measuring interest</h3>
 <p>When the page opens and when someone taps a payment method, the page sends the following to Cloud Firestore (Google Firebase):</p>
@@ -72,13 +75,13 @@
 <li>a shortened, irreversible checksum of the link identifier, so we can recognise repeated visits to the same link,</li>
 <li>the time.</li>
 </ul>
-<p>We do not send names, amounts, purposes, items or bank details from the link; the page shows the transfer details only in your browser. The purpose is to find out whether, and with which methods, to build online payment. The legal basis is our legitimate interest in developing what people need (Art. 6(1)(f) GDPR). You can object at any time. We delete this measurement data no later than twelve months after the test ends.</p>
+<p>We do not send names, amounts, purposes, items, bank details or PayPal.Me names from the link; the page shows the transfer details only in your browser. The purpose is to find out whether, and with which methods, to build online payment. The legal basis is our legitimate interest in developing what people need (Art. 6(1)(f) GDPR). You can object at any time. We delete this measurement data no later than twelve months after the test ends.</p>
 
 <h3>Email notification</h3>
 <p>If you sign up, we store your email address, the chosen method, the language and the time, to let you know once when you can pay with that method. The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time by emailing <a href="mailto:hilbert@true-north.berlin">hilbert@true-north.berlin</a>. We delete your address once we have notified you, or when we decide not to build that method.</p>
 
 <h3>Reports through the link</h3>
-<p>If you tap “I paid in cash” or “I sent a bank transfer”, we store only this, the time and an expiry date in Cloud Firestore under the random identifier from your link. The app of the person who sent you the link reads it and marks your share as paid. When the page opens, it uses the same identifier to check whether you have already reported something. We do not send names, amounts or purposes. The legal basis is our legitimate interest in making it easier for you to settle up with each other (Art. 6(1)(f) GDPR). You can undo the report on the page. We delete it when the expense is deleted in the app, at the latest after one year.</p>
+<p>If you tap “I paid in cash”, “I sent a bank transfer” or “I paid with PayPal”, we store only this, the time and an expiry date in Cloud Firestore under the random identifier from your link. The app of the person who sent you the link reads it and marks your share as paid. When the page opens, it uses the same identifier to check whether you have already reported something. We do not send names, amounts or purposes. The legal basis is our legitimate interest in making it easier for you to settle up with each other (Art. 6(1)(f) GDPR). You can undo the report on the page. We delete it when the expense is deleted in the app, at the latest after one year.</p>
 
 <h3>Google Firebase</h3>
 <p>Cloud Firestore is a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google processes the data on our behalf under the Google Cloud and Firebase data processing terms. The data is stored in the region Frankfurt am Main, Germany (europe-west3). When data is sent, Google technically receives your IP address. A transfer to Google LLC in the USA cannot be ruled out; Google LLC is certified under the EU-US Data Privacy Framework. The payment page sets no cookies and stores nothing on your device.</p>
