@@ -457,6 +457,8 @@ mark.todo {
 .shrow .sh { padding: 0; }
 .shrow span { color: var(--ink-2); font-size: .875rem; }
 .items { margin-bottom: 24px; }
+.items.tight { margin-bottom: 0; }
+.items.tight + .sub { margin-bottom: 24px; }
 .it {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   width: 100%; min-height: 48px; padding: 10px 16px;
